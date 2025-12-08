@@ -1,0 +1,11 @@
+Flask
+Werkzeug
+inference-sdk
+requests
+gunicorn
+
+# If using HTML templates & static files
+Jinja2
+
+# For image handling (optional but recommended)
+Pillow

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🌿 Crop Pest & Disease Detection</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f9f4; text-align: center; }
+    h1 { color: #2e7d32; }
+    form { margin: 20px auto; padding: 20px; border: 2px dashed #2e7d32; border-radius: 10px; background: #fff; width: 50%; }
+    input[type=file] { padding: 10px; }
+    button { padding: 10px 20px; background: #2e7d32; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #1b5e20; }
+    img { margin-top: 20px; max-width: 300px; border-radius: 10px; }
+    .result { margin-top: 20px; font-size: 18px; }
+    .confidence { color: #e65100; }
+    .top-results { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🌿 Crop Pest & Disease Detection</h1>
+  <form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*" required>
+    <br><br>
+    <button type="submit">Predict</button>
+  </form>
+
+  {% if filename %}
+    <h2>Uploaded Image:</h2>
+    <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Uploaded Image">
+
+    <div class="result">
+      <h2>Prediction Result</h2>
+      <p><b>Predicted Class:</b> {{ pred_class }}</p>
+      <p><b>Confidence:</b> <span class="confidence">{{ confidence }}</span></p>
+
+      <div class="top-results">
+        <h3>Top-3 Predictions</h3>
+        <ul>
+          {% for cls, prob in top_results %}
+            <li>{{ cls }} — {{ '%.2f'|format(prob*100) }}%</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+</body>
+</html>

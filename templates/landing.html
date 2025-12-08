@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}AgriVision · Smart Crop Pest Detection{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="reveal">Protect Your Crops with AI Precision</h1>
+      <p class="lead reveal-delay">Instantly detect pests and diseases from leaf photos using a state-of-the-art deep learning model.</p>
+      <div class="cta reveal-delay-2">
+        <a class="btn" href="{{ url_for('predict') }}">Try Prediction</a>
+        <a class="btn ghost" href="{{ url_for('about') }}">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-visual float">
+      <div class="card glass">
+        <h3>Supported Crops</h3>
+        <ul>
+          <li>Cashew</li>
+          <li>Cassava</li>
+          <li>Maize</li>
+          <li>Tomato</li>
+        </ul>
+      </div>
+      <div class="card glass">
+        <h3>Detections</h3>
+        <p>22 classes incl. common pests & diseases</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <h3>Fast</h3>
+      <p>Results in seconds with on-device preprocessing and a compact classifier.</p>
+    </div>
+    <div class="feature">
+      <h3>Accurate</h3>
+      <p>Built on MobileNetV2 features and a tuned top classifier.</p>
+    </div>
+    <div class="feature">
+      <h3>Actionable</h3>
+      <p>Top-3 predictions with confidence to guide field decisions.</p>
+    </div>
+  </section>
+{% endblock %}
+
+

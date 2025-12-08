@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Home · AgriVision{% endblock %}
+{% block content %}
+  <section class="page-intro hero-sub">
+    <div class="intro-copy reveal">
+      <h2>Welcome to AgriVision</h2>
+      <p>
+        Diagnose crop pests and diseases from leaf images with AI assistance.
+        Upload a photo and receive top predictions with confidence scores.
+      </p>
+      <div class="badges">
+        <span class="badge">22 Classes</span>
+        <span class="badge">MobileNetV2</span>
+        <span class="badge">Fast & Lightweight</span>
+      </div>
+      <div class="cta">
+        <a class="btn" href="{{ url_for('predict') }}">Start a Prediction</a>
+      </div>
+    </div>
+    <div class="intro-visual float">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+  </section>
+
+  <section class="feature-cards">
+    <div class="card hover-lift">
+      <h3>How it works</h3>
+      <ol>
+        <li>Capture a clear photo of the leaf.</li>
+        <li>Upload on the Predict page.</li>
+        <li>Review top-3 classes and confidence.</li>
+      </ol>
+    </div>
+    <div class="card hover-lift">
+      <h3>Model at a glance</h3>
+      <ul>
+        <li>Backbone: MobileNetV2 (ImageNet features)</li>
+        <li>Classifier: Custom Dense head (22 classes)</li>
+        <li>Input size: 224 × 224</li>
+      </ul>
+    </div>
+    <div class="card hover-lift">
+      <h3>Supported Crops</h3>
+      <ul class="chips">
+        <li>Cashew</li>
+        <li>Cassava</li>
+        <li>Maize</li>
+        <li>Tomato</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="step">
+      <span class="step-index">1</span>
+      <div>
+        <h4>Capture</h4>
+        <p>Photograph the symptomatic leaf in good lighting.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-index">2</span>
+      <div>
+        <h4>Upload</h4>
+        <p>Go to Predict and upload the image securely.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-index">3</span>
+      <div>
+        <h4>Review</h4>
+        <p>Check top predictions and confidence to guide action.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+
