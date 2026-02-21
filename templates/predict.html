@@ -4,6 +4,19 @@
   <section class="page-intro">
     <h2>Upload a Leaf Image</h2>
     <p>Get rapid, AI-powered pest and disease predictions.</p>
+    
+    <!-- Language Toggle Buttons -->
+    <div class="language-toggle" style="margin: 20px 0;">
+      <button class="btn {% if current_lang == 'en' %}btn-primary{% else %}btn-secondary{% endif %}" 
+              onclick="window.location.href='?lang=en'" 
+              style="margin-right: 10px;">
+        English
+      </button>
+      <button class="btn {% if current_lang == 'te' %}btn-primary{% else %}btn-secondary{% endif %}" 
+              onclick="window.location.href='?lang=te'">
+        తెలుగు (Telugu)
+      </button>
+    </div>
   </section>
 
   <form class="upload" method="POST" enctype="multipart/form-data">
@@ -17,11 +30,11 @@
         <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Uploaded Image">
       </div>
       <div class="prediction">
-        <h3>Prediction</h3>
-        <p><b>Class:</b> {{ pred_class }}</p>
-        <p><b>Confidence:</b> {{ confidence }}</p>
+        <h3>{% if current_lang == 'te' %}అంచనా{% else %}Prediction{% endif %}</h3>
+        <p><b>{% if current_lang == 'te' %}తరగతి:{% else %}Class:{% endif %}</b> {{ pred_class }}</p>
+        <p><b>{% if current_lang == 'te' %}విశ్వాసం:{% else %}Confidence:{% endif %}</b> {{ confidence }}</p>
         <div class="top-results">
-          <h4>Top-3</h4>
+          <h4>{% if current_lang == 'te' %}ముందుగా-3{% else %}Top-3{% endif %}</h4>
           <ul>
             {% for cls, prob in top_results %}
               <li>{{ cls }} — {{ '%.2f'|format(prob*100) }}%</li>
@@ -31,11 +44,11 @@
         {% if advice %}
           <div class="advice">
             <div class="badges">
-              <span class="badge">Category: {{ advice.category|capitalize }}</span>
+              <span class="badge">{% if current_lang == 'te' %}వర్గం:{% else %}Category:{% endif %} {{ advice.category|capitalize }}</span>
             </div>
             <div class="advice-panels">
               <div class="panel">
-                <h4>Treatments</h4>
+                <h4>{% if current_lang == 'te' %}చికిత్సలు{% else %}Treatments{% endif %}</h4>
                 <ul>
                   {% for t in advice.treatments %}
                     <li>{{ t }}</li>
@@ -43,7 +56,7 @@
                 </ul>
               </div>
               <div class="panel">
-                <h4>Care Steps</h4>
+                <h4>{% if current_lang == 'te' %}శ్రద్ధ చర్యలు{% else %}Care Steps{% endif %}</h4>
                 <ul>
                   {% for s in advice.care_steps %}
                     <li>{{ s }}</li>
