@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ selected_lang or 'en' }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,9 +14,14 @@
     <div class="container nav">
       <a class="brand" href="{{ url_for('landing') }}">AgriVision</a>
       <nav>
-        <a href="{{ url_for('home') }}">Home</a>
-        <a href="{{ url_for('about') }}">About</a>
-        <a class="btn" href="{{ url_for('predict') }}">Predict</a>
+        <a href="{{ url_for('home') }}">{{ nav.home }}</a>
+        <a href="{{ url_for('about') }}">{{ nav.about }}</a>
+        <a class="btn" href="{{ url_for('predict') }}">{{ nav.predict }}</a>
+        <label class="lang-switch" for="global-language-select">{{ nav.language }}:</label>
+        <select id="global-language-select" class="lang-select" onchange="window.location.href='{{ request.path }}?lang=' + this.value">
+          <option value="en" {% if selected_lang == 'en' %}selected{% endif %}>English</option>
+          <option value="te" {% if selected_lang == 'te' %}selected{% endif %}>Telugu</option>
+        </select>
       </nav>
     </div>
   </header>

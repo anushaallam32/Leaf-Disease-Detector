@@ -3,16 +3,12 @@
 {% block content %}
   <section class="page-intro hero-sub">
     <div class="intro-copy reveal">
-      <h2>About This Project</h2>
-      <p>
-        AgriVision leverages deep learning to detect pests and diseases on key crops
-        including Cashew, Cassava, Maize, and Tomato. It blends MobileNetV2 feature
-        extraction with a lightweight classifier trained on curated leaf images.
-      </p>
+      <h2>{{ page.title }}</h2>
+      <p>{{ page.intro }}</p>
       <div class="badges">
-        <span class="badge">AI for Agriculture</span>
-        <span class="badge">Privacy First</span>
-        <span class="badge">Decision Support</span>
+        <span class="badge">{{ page.badge_1 }}</span>
+        <span class="badge">{{ page.badge_2 }}</span>
+        <span class="badge">{{ page.badge_3 }}</span>
       </div>
     </div>
     <div class="intro-visual float">
@@ -24,27 +20,21 @@
 
   <section class="feature-cards">
     <div class="card hover-lift">
-      <h3>Supported Classes</h3>
+      <h3>{{ page.classes_title }}</h3>
       <ul>
-        <li>Cashew: anthracnose, gumosis, healthy, leaf miner, red rust</li>
-        <li>Cassava: bacterial blight, brown spot, green mite, healthy, mosaic</li>
-        <li>Maize: fall armyworm, grasshoper, healthy, leaf beetle, leaf blight, leaf spot, streak virus</li>
-        <li>Tomato: healthy, leaf blight, leaf curl, septoria leaf spot, verticillium wilt</li>
+        <li>{{ page.classes_1 }}</li>
+        <li>{{ page.classes_2 }}</li>
+        <li>{{ page.classes_3 }}</li>
+        <li>{{ page.classes_4 }}</li>
       </ul>
     </div>
     <div class="card hover-lift">
-      <h3>Intended Use</h3>
-      <p>
-        This tool provides decision support. Confirm results with local experts
-        and consider field context before treatment.
-      </p>
+      <h3>{{ page.use_title }}</h3>
+      <p>{{ page.use_text }}</p>
     </div>
     <div class="card hover-lift">
-      <h3>Privacy</h3>
-      <p>
-        Uploaded images are processed to make predictions and remain on your
-        device/server. No data is shared externally.
-      </p>
+      <h3>{{ page.privacy_title }}</h3>
+      <p>{{ page.privacy_text }}</p>
     </div>
   </section>
 
@@ -52,25 +42,23 @@
     <div class="tl-item">
       <span class="dot"></span>
       <div class="tl-card">
-        <h4>Data Collection</h4>
-        <p>Curated leaf images across crops and conditions with quality checks.</p>
+        <h4>{{ page.tl1_title }}</h4>
+        <p>{{ page.tl1_text }}</p>
       </div>
     </div>
     <div class="tl-item">
       <span class="dot"></span>
       <div class="tl-card">
-        <h4>Model Training</h4>
-        <p>Transfer learning with MobileNetV2 features and custom classifier.</p>
+        <h4>{{ page.tl2_title }}</h4>
+        <p>{{ page.tl2_text }}</p>
       </div>
     </div>
     <div class="tl-item">
       <span class="dot"></span>
       <div class="tl-card">
-        <h4>Deployment</h4>
-        <p>Packaged into a lightweight Flask app for quick, local predictions.</p>
+        <h4>{{ page.tl3_title }}</h4>
+        <p>{{ page.tl3_text }}</p>
       </div>
     </div>
   </section>
 {% endblock %}
-
-

@@ -5,24 +5,30 @@
     <h2>Upload a Leaf Image</h2>
     <p>Get rapid, AI-powered pest and disease predictions.</p>
     
-    <!-- Language Toggle Buttons -->
-    <div class="language-toggle" style="margin: 20px 0;">
-      <button class="btn {% if current_lang == 'en' %}btn-primary{% else %}btn-secondary{% endif %}" 
-              onclick="window.location.href='?lang=en'" 
-              style="margin-right: 10px;">
-        English
-      </button>
-      <button class="btn {% if current_lang == 'te' %}btn-primary{% else %}btn-secondary{% endif %}" 
-              onclick="window.location.href='?lang=te'">
-        తెలుగు (Telugu)
-      </button>
-    </div>
-  </section>
+    </section>
 
   <form class="upload" method="POST" enctype="multipart/form-data">
-    <input type="file" name="file" accept="image/*" required>
+    <!-- Language Selection -->
+    <div class="language-toggle" style="margin: 20px 0;">
+      <label for="language-select"><strong>Choose Language:</strong></label>
+      <select name="language" id="language-select" class="form-control" style="width: 200px; margin-left: 10px;">
+        <option value="en" {% if selected_lang == 'en' %}selected{% endif %}>English</option>
+        <option value="te" {% if selected_lang == 'te' %}selected{% endif %}>Telugu (Telugu)</option>
+      </select>
+    </div>
+    
+    <input type="file" name="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required>
     <button class="btn" type="submit">Predict</button>
   </form>
+
+  {% if error_message %}
+    <div class="upload-error" role="alert">
+      <strong>Upload Error:</strong> {{ error_message }}
+    </div>
+    <script>
+      alert({{ error_message|tojson }});
+    </script>
+  {% endif %}
 
   {% if filename %}
     <section class="results">
@@ -30,37 +36,52 @@
         <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Uploaded Image">
       </div>
       <div class="prediction">
-        <h3>{% if current_lang == 'te' %}అంచనా{% else %}Prediction{% endif %}</h3>
-        <p><b>{% if current_lang == 'te' %}తరగతి:{% else %}Class:{% endif %}</b> {{ pred_class }}</p>
-        <p><b>{% if current_lang == 'te' %}విశ్వాసం:{% else %}Confidence:{% endif %}</b> {{ confidence }}</p>
-        <div class="top-results">
-          <h4>{% if current_lang == 'te' %}ముందుగా-3{% else %}Top-3{% endif %}</h4>
-          <ul>
-            {% for cls, prob in top_results %}
-              <li>{{ cls }} — {{ '%.2f'|format(prob*100) }}%</li>
-            {% endfor %}
-          </ul>
-        </div>
+        {% if display_advice %}
+          <div class="pesticide-highlight">
+            <h3>{{ pesticide_heading }}</h3>
+            <p class="pesticide-name">{{ display_advice.pesticide }}</p>
+          </div>
+        {% endif %}
+        <h3>Prediction</h3>
+        <p><b>Class:</b> {% if translated_pred_class %}{{ translated_pred_class }}{% else %}{{ pred_class }}{% endif %}</p>
+        {% if show_confidence %}
+          <p><b>Confidence:</b> {{ confidence }}</p>
+        {% endif %}
+        <button class="btn" type="button" id="speak-result-btn" style="margin-top: 12px;">Play Voice</button>
+        <button class="btn" type="button" id="stop-voice-btn" style="margin-top: 12px; margin-left: 8px;">Stop Voice</button>
+        <button class="btn" type="button" id="reset-prediction-btn" style="margin-top: 12px; margin-left: 8px;">Try Another Prediction</button>
         {% if advice %}
           <div class="advice">
             <div class="badges">
-              <span class="badge">{% if current_lang == 'te' %}వర్గం:{% else %}Category:{% endif %} {{ advice.category|capitalize }}</span>
+              <span class="badge">Category: {% if translated_advice %}{{ translated_advice.category|capitalize }}{% else %}{{ advice.category|capitalize }}{% endif %}</span>
             </div>
             <div class="advice-panels">
               <div class="panel">
-                <h4>{% if current_lang == 'te' %}చికిత్సలు{% else %}Treatments{% endif %}</h4>
+                <h4>Treatments</h4>
                 <ul>
-                  {% for t in advice.treatments %}
-                    <li>{{ t }}</li>
-                  {% endfor %}
+                  {% if translated_advice %}
+                    {% for t in translated_advice.treatments %}
+                      <li>{{ t }}</li>
+                    {% endfor %}
+                  {% else %}
+                    {% for t in advice.treatments %}
+                      <li>{{ t }}</li>
+                    {% endfor %}
+                  {% endif %}
                 </ul>
               </div>
               <div class="panel">
-                <h4>{% if current_lang == 'te' %}శ్రద్ధ చర్యలు{% else %}Care Steps{% endif %}</h4>
+                <h4>Care Steps</h4>
                 <ul>
-                  {% for s in advice.care_steps %}
-                    <li>{{ s }}</li>
-                  {% endfor %}
+                  {% if translated_advice %}
+                    {% for s in translated_advice.care_steps %}
+                      <li>{{ s }}</li>
+                    {% endfor %}
+                  {% else %}
+                    {% for s in advice.care_steps %}
+                      <li>{{ s }}</li>
+                    {% endfor %}
+                  {% endif %}
                 </ul>
               </div>
             </div>
@@ -68,6 +89,141 @@
         {% endif %}
       </div>
     </section>
+  {% endif %}
+
+  {% if filename %}
+    <script>
+      (function () {
+        const speakButton = document.getElementById("speak-result-btn");
+        const stopButton = document.getElementById("stop-voice-btn");
+        const resetButton = document.getElementById("reset-prediction-btn");
+        if (!speakButton || !stopButton || !resetButton) {
+          return;
+        }
+        let currentAudio = null;
+        let currentAudioUrl = null;
+
+        const selectedLang = {{ (selected_lang or 'en')|tojson }};
+        const predictionText = {{ (translated_pred_class or pred_class or '')|tojson }};
+        const showConfidence = {{ (show_confidence if show_confidence is not none else true)|tojson }};
+        const confidenceText = {{ (confidence if show_confidence else '')|tojson }};
+        const categoryText = {{ ((translated_advice.category if translated_advice else advice.category) if advice else '')|tojson }};
+        const pesticideText = {{ ((display_advice.pesticide if display_advice else (translated_advice.pesticide if translated_advice else advice.pesticide)) if advice else '')|tojson }};
+        const treatments = {{ ((translated_advice.treatments if translated_advice else advice.treatments) if advice else [])|tojson }};
+        const careSteps = {{ ((translated_advice.care_steps if translated_advice else advice.care_steps) if advice else [])|tojson }};
+
+        function buildSpeechText() {
+          let message = selectedLang === "te"
+            ? `Prediction ${predictionText}.`
+            : `Prediction is ${predictionText}.`;
+
+          if (showConfidence && confidenceText) {
+            message += selectedLang === "te"
+              ? ` Confidence ${confidenceText}.`
+              : ` Confidence is ${confidenceText}.`;
+          }
+
+          if (pesticideText) {
+            message += selectedLang === "te"
+              ? ` Recommended pesticide ${pesticideText}.`
+              : ` Recommended pesticide is ${pesticideText}.`;
+          }
+
+          if (categoryText) {
+            message += selectedLang === "te"
+              ? ` Category ${categoryText}.`
+              : ` Category is ${categoryText}.`;
+          }
+
+          if (treatments.length) {
+            message += selectedLang === "te" ? " Treatments. " : " Treatments. ";
+            message += treatments.join(". ") + ".";
+          }
+
+          if (careSteps.length) {
+            message += selectedLang === "te" ? " Care steps. " : " Care steps. ";
+            message += careSteps.join(". ") + ".";
+          }
+
+          return message;
+        }
+
+        async function speakPrediction() {
+          speakButton.disabled = true;
+          const originalText = speakButton.textContent;
+          speakButton.textContent = "Loading Voice...";
+
+          try {
+            if (currentAudio) {
+              currentAudio.pause();
+              currentAudio.currentTime = 0;
+            }
+            if (currentAudioUrl) {
+              URL.revokeObjectURL(currentAudioUrl);
+              currentAudioUrl = null;
+            }
+
+            const response = await fetch("{{ url_for('speak') }}", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                text: buildSpeechText(),
+                lang: selectedLang
+              })
+            });
+
+            if (!response.ok) {
+              const errorData = await response.json().catch(() => ({}));
+              throw new Error(errorData.error || "Voice generation failed.");
+            }
+
+            const audioBlob = await response.blob();
+            currentAudioUrl = URL.createObjectURL(audioBlob);
+            currentAudio = new Audio(currentAudioUrl);
+            currentAudio.addEventListener("ended", function () {
+              URL.revokeObjectURL(currentAudioUrl);
+              currentAudioUrl = null;
+              currentAudio = null;
+            });
+            currentAudio.addEventListener("error", function () {
+              URL.revokeObjectURL(currentAudioUrl);
+              currentAudioUrl = null;
+              currentAudio = null;
+              alert("Unable to play voice audio.");
+            });
+            await currentAudio.play();
+          } catch (error) {
+            alert(error.message || "Unable to generate voice right now.");
+          } finally {
+            speakButton.disabled = false;
+            speakButton.textContent = originalText;
+          }
+        }
+
+        function stopPredictionVoice() {
+          if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            currentAudio = null;
+          }
+          if (currentAudioUrl) {
+            URL.revokeObjectURL(currentAudioUrl);
+            currentAudioUrl = null;
+          }
+        }
+
+        function resetPrediction() {
+          stopPredictionVoice();
+          window.location.href = "{{ url_for('predict') }}";
+        }
+
+        speakButton.addEventListener("click", speakPrediction);
+        stopButton.addEventListener("click", stopPredictionVoice);
+        resetButton.addEventListener("click", resetPrediction);
+      })();
+    </script>
   {% endif %}
 {% endblock %}
 

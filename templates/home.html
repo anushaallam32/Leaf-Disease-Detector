@@ -3,18 +3,15 @@
 {% block content %}
   <section class="page-intro hero-sub">
     <div class="intro-copy reveal">
-      <h2>Welcome to AgriVision</h2>
-      <p>
-        Diagnose crop pests and diseases from leaf images with AI assistance.
-        Upload a photo and receive top predictions with confidence scores.
-      </p>
+      <h2>{{ page.title }}</h2>
+      <p>{{ page.intro }}</p>
       <div class="badges">
-        <span class="badge">22 Classes</span>
-        <span class="badge">MobileNetV2</span>
-        <span class="badge">Fast & Lightweight</span>
+        <span class="badge">{{ page.badge_1 }}</span>
+        <span class="badge">{{ page.badge_2 }}</span>
+        <span class="badge">{{ page.badge_3 }}</span>
       </div>
       <div class="cta">
-        <a class="btn" href="{{ url_for('predict') }}">Start a Prediction</a>
+        <a class="btn" href="{{ url_for('predict') }}">{{ page.cta }}</a>
       </div>
     </div>
     <div class="intro-visual float">
@@ -26,23 +23,23 @@
 
   <section class="feature-cards">
     <div class="card hover-lift">
-      <h3>How it works</h3>
+      <h3>{{ page.how_title }}</h3>
       <ol>
-        <li>Capture a clear photo of the leaf.</li>
-        <li>Upload on the Predict page.</li>
-        <li>Review top-3 classes and confidence.</li>
+        <li>{{ page.how_1 }}</li>
+        <li>{{ page.how_2 }}</li>
+        <li>{{ page.how_3 }}</li>
       </ol>
     </div>
     <div class="card hover-lift">
-      <h3>Model at a glance</h3>
+      <h3>{{ page.model_title }}</h3>
       <ul>
-        <li>Backbone: MobileNetV2 (ImageNet features)</li>
-        <li>Classifier: Custom Dense head (22 classes)</li>
-        <li>Input size: 224 × 224</li>
+        <li>{{ page.model_1 }}</li>
+        <li>{{ page.model_2 }}</li>
+        <li>{{ page.model_3 }}</li>
       </ul>
     </div>
     <div class="card hover-lift">
-      <h3>Supported Crops</h3>
+      <h3>{{ page.crops_title }}</h3>
       <ul class="chips">
         <li>Cashew</li>
         <li>Cassava</li>
@@ -56,25 +53,23 @@
     <div class="step">
       <span class="step-index">1</span>
       <div>
-        <h4>Capture</h4>
-        <p>Photograph the symptomatic leaf in good lighting.</p>
+        <h4>{{ page.step1_title }}</h4>
+        <p>{{ page.step1_text }}</p>
       </div>
     </div>
     <div class="step">
       <span class="step-index">2</span>
       <div>
-        <h4>Upload</h4>
-        <p>Go to Predict and upload the image securely.</p>
+        <h4>{{ page.step2_title }}</h4>
+        <p>{{ page.step2_text }}</p>
       </div>
     </div>
     <div class="step">
       <span class="step-index">3</span>
       <div>
-        <h4>Review</h4>
-        <p>Check top predictions and confidence to guide action.</p>
+        <h4>{{ page.step3_title }}</h4>
+        <p>{{ page.step3_text }}</p>
       </div>
     </div>
   </section>
 {% endblock %}
-
-

@@ -61,10 +61,47 @@ body.ready { opacity: 1; }
 
 .upload { display: flex; gap: 12px; align-items: center; background: var(--card); border: 1px solid #e7efe9; padding: 16px; border-radius: 12px; box-shadow: var(--shadow); }
 .upload input[type="file"] { padding: 8px; }
+.upload-error {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff4f4;
+  border: 1px solid #f5b5b5;
+  color: #8a1f1f;
+}
 
 .results { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
 .preview img { max-width: 100%; border-radius: 12px; box-shadow: var(--shadow); }
 .prediction { background: var(--card); border: 1px solid #e7efe9; border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
+.pesticide-highlight {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #eaf6ee 0%, #f7fffb 100%);
+  border: 2px solid #9fd4b0;
+  box-shadow: var(--shadow);
+}
+.pesticide-highlight h3 {
+  margin: 0 0 8px;
+  color: var(--primary-700);
+  font-size: 18px;
+}
+.pesticide-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+.lang-switch { margin-left: 12px; color: var(--muted); font-size: 14px; }
+.lang-select {
+  margin-left: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #cde9d8;
+  background: #fff;
+  color: var(--text);
+}
 
 .cta-center { text-align: center; margin-top: 20px; }
 
